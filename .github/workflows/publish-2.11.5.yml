@@ -1,5 +1,5 @@
-# Publishes MoziUp 2.11.3 once: the small updates from release/2.11.3 with the installers of 2.10.2, unchanged.
-name: Publish 2.11.3
+# Publishes MoziUp 2.11.5 once: the small updates from release/2.11.5 with the installers of 2.10.2, unchanged.
+name: Publish 2.11.5
 on:
   push:
     branches: [claude/project-thread-qd90wk]
@@ -17,13 +17,13 @@ jobs:
       - name: Files and checksums
         run: |
           mkdir pub
-          cp release/2.11.3/*.mzpatch release/2.11.3/SHA256SUMS.txt pub/
+          cp release/2.11.5/*.mzpatch release/2.11.5/SHA256SUMS.txt pub/
           gh release download v2.10.2 -D pub -p '*.exe' -p '*.dmg'
           cd pub
           sha256sum -c SHA256SUMS.txt
           [ "$(ls | wc -l)" = 6 ] && [ "$(wc -l < SHA256SUMS.txt)" = 5 ]
       - name: Publish (visible only when every file is up)
         run: |
-          gh release create v2.11.3 --draft --target main --title "MoziUp 2.11.3" --notes-file release/2.11.3/notes.txt pub/*
-          [ "$(gh release view v2.11.3 --json assets --jq '.assets | length')" = 6 ]
-          gh release edit v2.11.3 --draft=false --latest
+          gh release create v2.11.5 --draft --target main --title "MoziUp 2.11.5" --notes-file release/2.11.5/notes.txt pub/*
+          [ "$(gh release view v2.11.5 --json assets --jq '.assets | length')" = 6 ]
+          gh release edit v2.11.5 --draft=false --latest
