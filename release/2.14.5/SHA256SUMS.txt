@@ -1,0 +1,5 @@
+49e29b028c7939910c7cfa3bf6c2f1b8c102e3e331a7f18da34f1ddb82a7c380  MoziUp-2.10.2-mac-apple-silicon.dmg
+3207f7db901ce35ebbfb12d66eba6d21202ef0d10b14eea1abb75d578bb2d231  MoziUp-2.10.2-mac-intel.dmg
+ab0ac1a63dccd787c3bdc383c20e7c79c14521243147214cc338e6736764aff4  MoziUp-Setup-2.10.2-windows.exe
+018c7c90b7a35973795ac6157adb8ff9ea9962225f6963cbbe25509b9ebfb21a  MoziUp-patch-2.14.5-b58068817a9a6.mzpatch
+c0243046a4195db6e3da68818b81cfc40ffe0b50d4bffddfdf53fdefb94bd924  MoziUp-patch-2.14.5-b90188c8b23d0.mzpatch
