@@ -1,0 +1,28 @@
+# Removes the installers of versions before 2.14.13 once: exactly the files listed in cleanup/old-installers.txt.
+name: Remove old installers
+on:
+  push:
+    branches: [claude/project-thread-knrr6u]
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}/releases
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the list, then remove
+        run: |
+          set -euo pipefail
+          [ "$(gh api $R/latest --jq .tag_name)" = v2.14.13 ]
+          [ "$(gh api $R/latest --jq '[.assets[]|select(.name|test("\\.(exe|dmg)$"))]|length')" = 3 ]
+          [ "$(wc -l < cleanup/old-installers.txt)" = 138 ]
+          if grep -vE $'^[0-9]+\t(MoziUp|BoothSync)-(Setup-)?2\.([3-9]|10)\.[0-9]+-(windows\.exe|mac-(intel|apple-silicon)\.dmg)$' cleanup/old-installers.txt; then exit 1; fi
+          while IFS=$'\t' read -r id name; do
+            now=$(gh api "$R/assets/$id" --jq .name 2>/dev/null) || { echo "gone already: $name"; continue; }
+            [ "$now" = "$name" ] || { echo "not the same file: $id $now"; exit 1; }
+            gh api -X DELETE "$R/assets/$id" && echo "removed $name"
+          done < cleanup/old-installers.txt
